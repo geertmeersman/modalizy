@@ -1,0 +1,14 @@
+{
+  "domain": "modalizy",
+  "name": "Modalizy",
+  "categories": ["energy"],
+  "codeowners": ["@geertmeersman"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/geertmeersman/modalizy",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/geertmeersman/modalizy/issues",
+  "requirements": ["pycryptodome>=3.19.0"],
+  "version": "v1.0.0"
+}

@@ -1,0 +1,55 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Account is al geconfigureerd.",
+      "reauth_successful": "Herauthenticatie was succesvol."
+    },
+    "error": {
+      "invalid_auth": "Ongeldige inloggegevens.",
+      "service_error": "Modalizy servicefout.",
+      "unknown": "Onbekende fout."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "description": "Voer uw Modalizy inloggegevens in.",
+        "title": "Modalizy"
+      },
+      "reauth_confirm": {
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "description": "Uw sessie is verlopen. Voer uw inloggegevens opnieuw in.",
+        "title": "Modalizy herauthenticatie"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "available_budget": { "name": "Beschikbaar budget" },
+      "card_status": { "name": "Kaartstatus" },
+      "last_transaction_amount": { "name": "Laatste transactie" }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_auth": "Ongeldige inloggegevens.",
+      "service_error": "Modalizy servicefout.",
+      "unknown": "Onbekende fout."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "description": "Werk uw Modalizy inloggegevens bij.",
+        "title": "Modalizy"
+      }
+    }
+  }
+}

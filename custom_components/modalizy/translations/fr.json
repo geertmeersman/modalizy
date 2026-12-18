@@ -1,0 +1,55 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Le compte est déjà configuré.",
+      "reauth_successful": "La réauthentification a réussi."
+    },
+    "error": {
+      "invalid_auth": "Identifiants invalides.",
+      "service_error": "Erreur du service Modalizy.",
+      "unknown": "Erreur inconnue."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        },
+        "description": "Entrez vos identifiants Modalizy.",
+        "title": "Modalizy"
+      },
+      "reauth_confirm": {
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        },
+        "description": "Votre session a expiré. Veuillez saisir à nouveau vos identifiants.",
+        "title": "Réauthentification Modalizy"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "available_budget": { "name": "Budget disponible" },
+      "card_status": { "name": "Statut de la carte" },
+      "last_transaction_amount": { "name": "Dernière transaction" }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_auth": "Identifiants invalides.",
+      "service_error": "Erreur du service Modalizy.",
+      "unknown": "Erreur inconnue."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        },
+        "description": "Mettez à jour vos identifiants Modalizy.",
+        "title": "Modalizy"
+      }
+    }
+  }
+}
