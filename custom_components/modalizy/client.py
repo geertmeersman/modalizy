@@ -240,5 +240,5 @@ class ModalizyClient:
             },
         )
 
-        _LOGGER.debug("[ModalizyClient|fetch_data] %d items fetched: %s", len(data), {k: v.state for k, v in data.items()})
+        _LOGGER.debug("[ModalizyClient|fetch_data] %d items fetched", len(data))
         return data
