@@ -28,7 +28,6 @@ class ModalizySensorDescription(SensorEntityDescription):
 
 SENSOR_DESCRIPTIONS: list[ModalizySensorDescription] = [
     ModalizySensorDescription(key="budget", icon="mdi:wallet", native_unit_of_measurement="EUR"),
-    ModalizySensorDescription(key="card_status", icon="mdi:credit-card"),
     ModalizySensorDescription(key="transaction", icon="mdi:swap-horizontal", native_unit_of_measurement="EUR"),
 ]
 
@@ -52,6 +51,7 @@ async def async_setup_entry(
                     translation_key=item.translation_key or None,
                     name=item.name if not item.translation_key else None,
                     icon=description.icon,
+                    native_unit_of_measurement=description.native_unit_of_measurement,
                 )
                 entities.append(
                     ModalizySensor(

@@ -6,8 +6,9 @@ import base64
 import json
 import logging
 
-from Crypto.Cipher import AES
-from Crypto.Util.Padding import pad
+from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives import padding
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from requests import Session
 
 from .const import (
@@ -24,8 +25,11 @@ _LOGGER = logging.getLogger(__name__)
 
 def _encrypt_password(password: str) -> str:
     iv = b"\x00" * 16
-    cipher = AES.new(AES_KEY, AES.MODE_CBC, iv)
-    return base64.b64encode(cipher.encrypt(pad(password.encode(), AES.block_size))).decode()
+    padder = padding.PKCS7(128).padder()
+    padded = padder.update(password.encode()) + padder.finalize()
+    cipher = Cipher(algorithms.AES(AES_KEY), modes.CBC(iv), backend=default_backend())
+    encryptor = cipher.encryptor()
+    return base64.b64encode(encryptor.update(padded) + encryptor.finalize()).decode()
 
 
 def _decode_jwt(token: str) -> dict:
@@ -83,7 +87,7 @@ class ModalizyClient:
         logins = r2.json().get("Response", {}).get("logins", [])
         if not logins:
             raise BadCredentialsException("No customer roles found")
-        _LOGGER.debug("[ModalizyClient|login] found %d login(s): %s", len(logins), logins)
+        _LOGGER.debug("[ModalizyClient|login] found %d login(s)", len(logins))
 
         # Step 3: select first role using option number
         login = logins[0]
@@ -116,7 +120,7 @@ class ModalizyClient:
         if r.status_code != 200:
             raise ModalizyServiceException(f"HTTP {r.status_code} for {url}")
         data = r.json()
-        _LOGGER.debug("[ModalizyClient|_get_json] response=%s", str(data)[:300])
+        _LOGGER.debug("[ModalizyClient|_get_json] response keys=%s", list(data.keys()) if isinstance(data, dict) else type(data).__name__)
         return data
 
     def fetch_data(self) -> dict:
@@ -236,5 +240,5 @@ class ModalizyClient:
             },
         )
 
-        _LOGGER.debug("[ModalizyClient|fetch_data] %d items fetched: %s", len(data), {k: v.state for k, v in data.items()})
+        _LOGGER.debug("[ModalizyClient|fetch_data] %d items fetched", len(data))
         return data

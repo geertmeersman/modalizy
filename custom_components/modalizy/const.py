@@ -7,7 +7,7 @@ from typing import Final
 
 from homeassistant.const import Platform
 
-PLATFORMS: Final = [Platform.SENSOR]
+PLATFORMS: Final = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
 ATTRIBUTION: Final = "Data provided by Modalizy"
 
