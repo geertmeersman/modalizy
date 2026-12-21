@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.2.1](https://github.com/geertmeersman/modalizy/tree/v1.2.1) (2026-12-21)
+
+[Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.2.0...v1.2.1)
+
+**Merged pull requests:**
+
+- fix: translate payment frequency in lovelace card [\#3](https://github.com/geertmeersman/modalizy/pull/3) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.2.0](https://github.com/geertmeersman/modalizy/tree/v1.2.0) (2026-12-21)
 
 [Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.1.0...v1.2.0)
