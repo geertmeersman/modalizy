@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.2.0](https://github.com/geertmeersman/modalizy/tree/v1.2.0) (2026-12-21)
+
+[Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.1.0...v1.2.0)
+
+**Merged pull requests:**
+
+- feat: Lovelace card with budget/transactions/editor, store cleanup on entry remove [\#2](https://github.com/geertmeersman/modalizy/pull/2) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.1.0](https://github.com/geertmeersman/modalizy/tree/v1.1.0) (2026-12-21)
 
 [Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.0.1...v1.1.0)
