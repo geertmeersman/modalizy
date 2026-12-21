@@ -118,9 +118,6 @@ class ModalizyCard extends HTMLElement {
       const budgetTotal = this._a(budgetId, 'budget_total');
       const category = this._a(budgetId, 'category') || '';
       const frequency = this._a(budgetId, 'payment_frequency') || '';
-      const services = this._a(budgetId, 'active_services') || [];
-      const pct = budget != null && budgetTotal ? Math.round((Number(budget) / Number(budgetTotal)) * 100) : null;
-      const pctColor = pct == null ? 'var(--primary-color)' : pct < 20 ? 'var(--error-color, #e05c6a)' : pct < 50 ? 'var(--warning-color, #ff9800)' : 'var(--success-color, #4caf50)';
 
       return `
         <div class="card-block">
@@ -137,14 +134,9 @@ class ModalizyCard extends HTMLElement {
           ${category ? `<div class="category">${_esc(category)}</div>` : ''}
           <div class="budget-row" data-budget-id="${_esc(budgetId)}">
             <div class="budget-amounts">
-              <span class="budget-avail" style="color:${pctColor};">€ ${budget != null ? Number(budget).toFixed(2) : '—'}</span>
-              ${budgetTotal ? `<span class="budget-sep">/</span><span class="budget-total">€ ${Number(budgetTotal).toFixed(2)}</span>` : ''}
-              ${frequency ? `<span class="budget-freq">${_esc(frequency)}</span>` : ''}
+              <span class="budget-avail">€ ${budget != null ? Number(budget).toFixed(2) : '—'}</span>
+              ${budgetTotal && frequency ? `<span class="budget-refill">+ € ${Number(budgetTotal).toFixed(2)} / ${_esc(frequency)}</span>` : ''}
             </div>
-            ${pct != null ? `
-            <div class="progress-bar">
-              <div class="progress-fill" style="width:${pct}%;background:${pctColor};"></div>
-            </div>` : ''}
           </div>
           ${services.length > 0 ? `
           <div class="services">
@@ -191,7 +183,7 @@ class ModalizyCard extends HTMLElement {
           .logo-wrap {
             width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
             display: flex; align-items: center; justify-content: center;
-            background: #1a3a6b;
+            border: 1px solid var(--divider-color);
           }
           .header-text { flex: 1; }
           .header-name { font-size: 1.1em; font-weight: 700; }
@@ -213,16 +205,9 @@ class ModalizyCard extends HTMLElement {
           .status-badge.inactive { background: rgba(224,92,106,0.15); color: var(--error-color, #e05c6a); }
           .category { font-size: 0.75em; color: var(--secondary-text-color); margin-bottom: 8px; }
           .budget-row { cursor: pointer; }
-          .budget-amounts { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
-          .budget-avail { font-size: 1.4em; font-weight: 700; }
-          .budget-sep { color: var(--secondary-text-color); }
-          .budget-total { font-size: 0.9em; color: var(--secondary-text-color); }
-          .budget-freq { font-size: 0.72em; color: var(--secondary-text-color); margin-left: 6px; }
-          .progress-bar {
-            height: 5px; background: var(--secondary-background-color);
-            border-radius: 3px; overflow: hidden; margin-bottom: 8px;
-          }
-          .progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+          .budget-amounts { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+          .budget-avail { font-size: 1.4em; font-weight: 700; color: var(--primary-color); }
+          .budget-refill { font-size: 0.78em; color: var(--secondary-text-color); }
           .services { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
           .service-chip {
             display: flex; align-items: center; gap: 3px;
