@@ -29,9 +29,11 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "card_status": { "name": "Statut de la carte" }
+    },
     "sensor": {
       "available_budget": { "name": "Budget disponible" },
-      "card_status": { "name": "Statut de la carte" },
       "last_transaction_amount": { "name": "Dernière transaction" }
     }
   },
