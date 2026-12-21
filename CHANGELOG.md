@@ -1,8 +1,12 @@
 # Changelog
 
-## [v1.0.0](https://github.com/geertmeersman/modalizy/tree/v1.0.0) (2026-12-18)
+## [v1.1.0](https://github.com/geertmeersman/modalizy/tree/v1.1.0) (2026-12-21)
 
-[Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.0.1...v1.0.0)
+[Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.0.1...v1.1.0)
+
+**Merged pull requests:**
+
+- feat: binary sensor for card status + EUR unit for budget sensors [\#1](https://github.com/geertmeersman/modalizy/pull/1) ([geertmeersman](https://github.com/geertmeersman))
 
 ## [v1.0.1](https://github.com/geertmeersman/modalizy/tree/v1.0.1) (2026-12-18)
 
