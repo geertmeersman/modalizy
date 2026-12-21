@@ -109,11 +109,7 @@ class ModalizyClient:
             "user_id": str(login.get("userId", "")),
             "user_role": login.get("userRole", ""),
         }
-        _LOGGER.debug(
-            "[ModalizyClient|login] logged in as %s @ %s",
-            user_info["name"],
-            user_info["cus_text"],
-        )
+        _LOGGER.debug("[ModalizyClient|login] login successful")
         return user_info
 
     def _get_json(self, url: str) -> dict:
