@@ -1,13 +1,19 @@
 """Constants used by Modalizy."""
 
-import json
 from datetime import timedelta
+import json
 from pathlib import Path
 from typing import Final
 
 from homeassistant.const import Platform
 
 PLATFORMS: Final = [Platform.BINARY_SENSOR, Platform.SENSOR]
+
+CARD_FILENAME = "modalizy-card.js"
+CARD_URL = "/modalizy/modalizy-card.js"
+CARD_ICON_FILENAME = "modalizy-icon.png"
+CARD_ICON_URL = "/modalizy/modalizy-icon.png"
+CARD_REGISTERED = "card_registered"
 
 ATTRIBUTION: Final = "Data provided by Modalizy"
 

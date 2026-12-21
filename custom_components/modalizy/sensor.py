@@ -27,8 +27,12 @@ class ModalizySensorDescription(SensorEntityDescription):
 
 
 SENSOR_DESCRIPTIONS: list[ModalizySensorDescription] = [
-    ModalizySensorDescription(key="budget", icon="mdi:wallet", native_unit_of_measurement="EUR"),
-    ModalizySensorDescription(key="transaction", icon="mdi:swap-horizontal", native_unit_of_measurement="EUR"),
+    ModalizySensorDescription(
+        key="budget", icon="mdi:wallet", native_unit_of_measurement="EUR"
+    ),
+    ModalizySensorDescription(
+        key="transaction", icon="mdi:swap-horizontal", native_unit_of_measurement="EUR"
+    ),
 ]
 
 

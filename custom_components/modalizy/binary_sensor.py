@@ -6,7 +6,11 @@ from dataclasses import dataclass
 import logging
 from typing import Any
 
-from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity, BinarySensorEntityDescription
+from homeassistant.components.binary_sensor import (
+    BinarySensorDeviceClass,
+    BinarySensorEntity,
+    BinarySensorEntityDescription,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityDescription
@@ -26,7 +30,11 @@ class ModalizyBinarySensorDescription(BinarySensorEntityDescription):
 
 
 BINARY_SENSOR_DESCRIPTIONS: list[ModalizyBinarySensorDescription] = [
-    ModalizyBinarySensorDescription(key="card_status", icon="mdi:credit-card", device_class=BinarySensorDeviceClass.CONNECTIVITY),
+    ModalizyBinarySensorDescription(
+        key="card_status",
+        icon="mdi:credit-card",
+        device_class=BinarySensorDeviceClass.CONNECTIVITY,
+    ),
 ]
 
 

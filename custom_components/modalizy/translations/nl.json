@@ -30,11 +30,17 @@
   },
   "entity": {
     "binary_sensor": {
-      "card_status": { "name": "Kaartstatus" }
+      "card_status": {
+        "name": "Kaartstatus"
+      }
     },
     "sensor": {
-      "available_budget": { "name": "Beschikbaar budget" },
-      "last_transaction_amount": { "name": "Laatste transactie" }
+      "available_budget": {
+        "name": "Beschikbaar budget"
+      },
+      "last_transaction_amount": {
+        "name": "Laatste transactie"
+      }
     }
   },
   "options": {
