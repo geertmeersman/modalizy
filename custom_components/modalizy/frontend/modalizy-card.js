@@ -13,6 +13,10 @@ const MODALIZY_I18N = {
     amount: 'Bedrag',
     connected: 'Actief',
     disconnected: 'Inactief',
+    freq_day: 'dag',
+    freq_week: 'week',
+    freq_month: 'maand',
+    freq_year: 'jaar',
   },
   en: {
     card_status: 'Card status',
@@ -28,6 +32,10 @@ const MODALIZY_I18N = {
     amount: 'Amount',
     connected: 'Active',
     disconnected: 'Inactive',
+    freq_day: 'day',
+    freq_week: 'week',
+    freq_month: 'month',
+    freq_year: 'year',
   },
   fr: {
     card_status: 'Statut de la carte',
@@ -43,6 +51,10 @@ const MODALIZY_I18N = {
     amount: 'Montant',
     connected: 'Actif',
     disconnected: 'Inactif',
+    freq_day: 'jour',
+    freq_week: 'semaine',
+    freq_month: 'mois',
+    freq_year: 'an',
   },
 };
 
@@ -135,7 +147,7 @@ class ModalizyCard extends HTMLElement {
           <div class="budget-row" data-budget-id="${_esc(budgetId)}">
             <div class="budget-amounts">
               <span class="budget-avail">€ ${budget != null ? Number(budget).toFixed(2) : '—'}</span>
-              ${budgetTotal && frequency ? `<span class="budget-refill">+ € ${Number(budgetTotal).toFixed(2)} / ${_esc(frequency)}</span>` : ''}
+              ${budgetTotal && frequency ? `<span class="budget-refill">+ € ${Number(budgetTotal).toFixed(2)} / ${_esc(t('freq_' + frequency.toLowerCase()) || frequency)}</span>` : ''}
             </div>
           </div>
           ${services.length > 0 ? `
