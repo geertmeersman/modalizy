@@ -17,7 +17,16 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from requests.exceptions import ConnectionError
 
 from .client import ModalizyClient
-from .const import CARD_FILENAME, CARD_ICON_FILENAME, CARD_ICON_URL, CARD_REGISTERED, CARD_URL, COORDINATOR_UPDATE_INTERVAL, DOMAIN, PLATFORMS
+from .const import (
+    CARD_FILENAME,
+    CARD_ICON_FILENAME,
+    CARD_ICON_URL,
+    CARD_REGISTERED,
+    CARD_URL,
+    COORDINATOR_UPDATE_INTERVAL,
+    DOMAIN,
+    PLATFORMS,
+)
 from .exceptions import (
     BadCredentialsException,
     ModalizyException,
@@ -41,8 +50,14 @@ async def _async_register_card(hass: HomeAssistant) -> None:
 
     try:
         await hass.http.async_register_static_paths(
-            [StaticPathConfig(CARD_URL, str(card_path), False),
-             StaticPathConfig(CARD_ICON_URL, str(Path(__file__).parent / "frontend" / CARD_ICON_FILENAME), True)]
+            [
+                StaticPathConfig(CARD_URL, str(card_path), False),
+                StaticPathConfig(
+                    CARD_ICON_URL,
+                    str(Path(__file__).parent / "frontend" / CARD_ICON_FILENAME),
+                    True,
+                ),
+            ]
         )
     except (HomeAssistantError, RuntimeError, ValueError) as err:
         _LOGGER.error("Lovelace card could not be served: %s", err)
@@ -51,22 +66,35 @@ async def _async_register_card(hass: HomeAssistant) -> None:
     hass.data[DOMAIN][CARD_REGISTERED] = True
 
     from homeassistant.loader import async_get_integration
+
     integration = await async_get_integration(hass, DOMAIN)
     url = f"{CARD_URL}?v={integration.version}"
 
     data = hass.data.get(LOVELACE_DOMAIN)
     resources = (
-        (data.get("resources") if isinstance(data, dict) else getattr(data, "resources", None))
-        if data else None
+        (
+            data.get("resources")
+            if isinstance(data, dict)
+            else getattr(data, "resources", None)
+        )
+        if data
+        else None
     )
 
     if resources is None or not hasattr(resources, "async_create_item"):
-        _LOGGER.warning("Could not register Lovelace card automatically. Add %s as a JavaScript module under Settings -> Dashboards -> Resources", url)
+        _LOGGER.warning(
+            "Could not register Lovelace card automatically. Add %s as a JavaScript module under Settings -> Dashboards -> Resources",
+            url,
+        )
         return
 
     try:
         await resources.async_get_info()
-        existing = [i for i in (resources.async_items() or []) if str(i.get("url", "")).split("?", 1)[0] == CARD_URL]
+        existing = [
+            i
+            for i in (resources.async_items() or [])
+            if str(i.get("url", "")).split("?", 1)[0] == CARD_URL
+        ]
         if not existing:
             await resources.async_create_item({"res_type": "module", "url": url})
             _LOGGER.debug("Lovelace card registered: %s", url)
@@ -74,7 +102,9 @@ async def _async_register_card(hass: HomeAssistant) -> None:
             await resources.async_update_item(existing[0]["id"], {"url": url})
             _LOGGER.debug("Lovelace card updated: %s", url)
     except (HomeAssistantError, KeyError, TypeError, ValueError) as err:
-        _LOGGER.warning("Could not register Lovelace card (%s). Add %s manually.", err, url)
+        _LOGGER.warning(
+            "Could not register Lovelace card (%s). Add %s manually.", err, url
+        )
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -151,17 +181,27 @@ class ModalizyDataUpdateCoordinator(DataUpdateCoordinator):
         stored = await self._store.async_load()
         if isinstance(stored, dict):
             self.data = {k: ModalizyItem(**v) for k, v in stored.items()}
-            _LOGGER.debug("[ModalizyDataUpdateCoordinator|async_load_stored_data] loaded %d items from storage", len(self.data))
+            _LOGGER.debug(
+                "[ModalizyDataUpdateCoordinator|async_load_stored_data] loaded %d items from storage",
+                len(self.data),
+            )
         else:
-            _LOGGER.debug("[ModalizyDataUpdateCoordinator|async_load_stored_data] no stored data found")
+            _LOGGER.debug(
+                "[ModalizyDataUpdateCoordinator|async_load_stored_data] no stored data found"
+            )
 
     async def _async_update_data(self) -> dict | None:
         """Update data."""
-        _LOGGER.debug("[ModalizyDataUpdateCoordinator|_async_update_data] fetching data")
+        _LOGGER.debug(
+            "[ModalizyDataUpdateCoordinator|_async_update_data] fetching data"
+        )
         try:
             data = await self.hass.async_add_executor_job(self.client.fetch_data)
             await self._store.async_save({k: vars(v) for k, v in data.items()})
-            _LOGGER.debug("[ModalizyDataUpdateCoordinator|_async_update_data] saved %d items to store", len(data))
+            _LOGGER.debug(
+                "[ModalizyDataUpdateCoordinator|_async_update_data] saved %d items to store",
+                len(data),
+            )
             return data
         except BadCredentialsException as exception:
             raise ConfigEntryAuthFailed(exception) from exception

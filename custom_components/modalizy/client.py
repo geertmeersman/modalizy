@@ -11,12 +11,7 @@ from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from requests import Session
 
-from .const import (
-    AES_KEY,
-    BASE_URL,
-    CONNECT_URL,
-    REQUEST_TIMEOUT,
-)
+from .const import AES_KEY, BASE_URL, CONNECT_URL, REQUEST_TIMEOUT
 from .exceptions import BadCredentialsException, ModalizyServiceException
 from .models import ModalizyItem
 
@@ -76,11 +71,15 @@ class ModalizyClient:
             raise BadCredentialsException("Login failed: no access_token in response")
 
         token = data["access_token"]
-        self.session.headers.update({"Authorization": f"Bearer {token}", "content-type": "application/json"})
+        self.session.headers.update(
+            {"Authorization": f"Bearer {token}", "content-type": "application/json"}
+        )
 
         # Step 2: get customer roles
         r2 = self.session.get(f"{BASE_URL}/getcustomerroles", timeout=REQUEST_TIMEOUT)
-        _LOGGER.debug("[ModalizyClient|login] getcustomerroles status=%s", r2.status_code)
+        _LOGGER.debug(
+            "[ModalizyClient|login] getcustomerroles status=%s", r2.status_code
+        )
         if r2.status_code != 200:
             raise ModalizyServiceException(f"getcustomerroles HTTP {r2.status_code}")
 
@@ -96,7 +95,9 @@ class ModalizyClient:
             json={"option": str(login["option"])},
             timeout=REQUEST_TIMEOUT,
         )
-        _LOGGER.debug("[ModalizyClient|login] returncustomerrole status=%s", r3.status_code)
+        _LOGGER.debug(
+            "[ModalizyClient|login] returncustomerrole status=%s", r3.status_code
+        )
 
         jwt = _decode_jwt(token)
         user_info = {
@@ -108,7 +109,11 @@ class ModalizyClient:
             "user_id": str(login.get("userId", "")),
             "user_role": login.get("userRole", ""),
         }
-        _LOGGER.debug("[ModalizyClient|login] logged in as %s @ %s", user_info["name"], user_info["cus_text"])
+        _LOGGER.debug(
+            "[ModalizyClient|login] logged in as %s @ %s",
+            user_info["name"],
+            user_info["cus_text"],
+        )
         return user_info
 
     def _get_json(self, url: str) -> dict:
@@ -120,7 +125,10 @@ class ModalizyClient:
         if r.status_code != 200:
             raise ModalizyServiceException(f"HTTP {r.status_code} for {url}")
         data = r.json()
-        _LOGGER.debug("[ModalizyClient|_get_json] response keys=%s", list(data.keys()) if isinstance(data, dict) else type(data).__name__)
+        _LOGGER.debug(
+            "[ModalizyClient|_get_json] response keys=%s",
+            list(data.keys()) if isinstance(data, dict) else type(data).__name__,
+        )
         return data
 
     def fetch_data(self) -> dict:
@@ -162,7 +170,9 @@ class ModalizyClient:
                 avail_budget_float = None
 
             active_services = [
-                s["serviceName"] for s in detail.get("services", []) if s.get("activated")
+                s["serviceName"]
+                for s in detail.get("services", [])
+                if s.get("activated")
             ]
 
             key = f"{name_key}_{card_key}_available_budget"
@@ -220,7 +230,11 @@ class ModalizyClient:
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,
-            state=float(last_transaction["amount"]) if last_transaction.get("amount") else None,
+            state=(
+                float(last_transaction["amount"])
+                if last_transaction.get("amount")
+                else None
+            ),
             extra_attributes={
                 "date": last_transaction.get("date", ""),
                 "time": last_transaction.get("time", ""),

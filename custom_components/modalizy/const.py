@@ -1,7 +1,7 @@
 """Constants used by Modalizy."""
 
-import json
 from datetime import timedelta
+import json
 from pathlib import Path
 from typing import Final
 
