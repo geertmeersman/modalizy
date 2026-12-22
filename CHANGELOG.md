@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.2.2](https://github.com/geertmeersman/modalizy/tree/v1.2.2) (2026-12-22)
+
+[Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.2.1...v1.2.2)
+
+**Merged pull requests:**
+
+- fix: services is not defined in modalizy-card.js [\#4](https://github.com/geertmeersman/modalizy/pull/4) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.2.1](https://github.com/geertmeersman/modalizy/tree/v1.2.1) (2026-12-21)
 
 [Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.2.0...v1.2.1)
