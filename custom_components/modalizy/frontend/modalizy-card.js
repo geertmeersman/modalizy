@@ -130,6 +130,7 @@ class ModalizyCard extends HTMLElement {
       const budgetTotal = this._a(budgetId, 'budget_total');
       const category = this._a(budgetId, 'category') || '';
       const frequency = this._a(budgetId, 'payment_frequency') || '';
+      const services = this._a(budgetId, 'active_services') || [];
 
       return `
         <div class="card-block">
@@ -305,7 +306,7 @@ class ModalizyCardEditor extends HTMLElement {
   }
 }
 
-const MODALIZY_CARD_VERSION = 'v1.0.0';
+const MODALIZY_CARD_VERSION = 'v1.2.1';
 customElements.define('modalizy-card', ModalizyCard);
 customElements.define('modalizy-card-editor', ModalizyCardEditor);
 console.info(`%c MODALIZY-CARD %c ${MODALIZY_CARD_VERSION} `, 'color:#fff;background:#1a3a6b;font-weight:700;', 'color:#1a3a6b;background:#e8edf5;font-weight:700;');
