@@ -1,5 +1,6 @@
 {
   "filename": "modalizy.zip",
+  "homeassistant": "2026.12.0",
   "name": "Modalizy",
   "render_readme": true,
   "zip_release": true
