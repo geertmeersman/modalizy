@@ -171,7 +171,7 @@ class ModalizyCard extends HTMLElement {
           <div class="tx-row ${i === 0 ? 'tx-first' : ''}" ${i === 0 ? `data-tx-id="${_esc(txId)}"` : ''}>
             <div class="tx-info">
               <div class="tx-service">${_esc(tx.service || '')}</div>
-              <div class="tx-date">${_formatDate(tx.date, this._hass)}</div>
+              <div class="tx-date">${_esc(_formatDate(tx.date, this._hass))}</div>
             </div>
             <div class="tx-amount">€ ${tx.amount != null ? Number(tx.amount).toFixed(2) : '—'}</div>
           </div>`).join('')}
