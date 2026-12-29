@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.2.4](https://github.com/geertmeersman/modalizy/tree/v1.2.4) (2026-12-29)
+
+[Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.2.3...v1.2.4)
+
+**Merged pull requests:**
+
+- fix: Fix \_decode\_jwt to use base64.urlsafe\_b64decode [\#6](https://github.com/geertmeersman/modalizy/pull/6) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.2.3](https://github.com/geertmeersman/modalizy/tree/v1.2.3) (2026-12-29)
 
 [Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.2.2...v1.2.3)
