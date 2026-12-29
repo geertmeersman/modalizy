@@ -29,8 +29,8 @@ def _encrypt_password(password: str) -> str:
 
 def _decode_jwt(token: str) -> dict:
     payload = token.split(".")[1]
-    payload += "=" * (4 - len(payload) % 4)
-    return json.loads(base64.b64decode(payload))
+    payload += "=" * (-len(payload) % 4)
+    return json.loads(base64.urlsafe_b64decode(payload))
 
 
 def _format_key(value: str) -> str:
