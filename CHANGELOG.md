@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.2.3](https://github.com/geertmeersman/modalizy/tree/v1.2.3) (2026-12-29)
+
+[Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.2.2...v1.2.3)
+
+**Merged pull requests:**
+
+- fix\(frontend\): escape unparsed transaction dates in modalizy-card [\#5](https://github.com/geertmeersman/modalizy/pull/5) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.2.2](https://github.com/geertmeersman/modalizy/tree/v1.2.2) (2026-12-22)
 
 [Full Changelog](https://github.com/geertmeersman/modalizy/compare/v1.2.1...v1.2.2)
